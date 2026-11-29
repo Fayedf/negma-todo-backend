@@ -2,10 +2,13 @@ package com.negma.Service;
 
 import com.negma.DTO.TaskRequest;
 import com.negma.DTO.TaskResponse;
+import com.negma.Entity.Category;
 import com.negma.Entity.Task;
 import com.negma.Entity.User;
 import com.negma.Mapper.TaskMapper;
+import com.negma.Repository.CategoryRepo;
 import com.negma.Repository.TaskRepo;
+import com.negma.Repository.UserRepo;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -22,12 +25,19 @@ public class TaskService {
     private final TaskRepo taskRepo;
     private final TaskMapper taskMapper;
     private final CurrentUserService currentUserService;
+    private final CategoryRepo categoryRepo;
 
     List<Task> deletedTasks = new ArrayList<>();
 
     private Task getOwnedTask(UUID uuid){
         User user = currentUserService.getCurrentUser();
         return taskRepo.findByIdAndUser(uuid,user).orElseThrow(()->new ResponseStatusException(HttpStatus.UNAUTHORIZED,"Task not found"));
+    }
+
+    private Category getCategoryWithLinkedUser(UUID uuid,User user){
+
+        return categoryRepo.findByIdAndUser(uuid,user).orElseThrow(
+                ()->new ResponseStatusException(HttpStatus.NOT_FOUND,"category not found"));
     }
 
 
@@ -44,6 +54,8 @@ public class TaskService {
         Task task = taskMapper.toEntity(taskRequest);
         User user = currentUserService.getCurrentUser();
         task.setUser(user);
+        Category category =getCategoryWithLinkedUser(taskRequest.getCategoryId(),user);
+        task.setCategory(category);
         task = taskRepo.save(task);
         return taskMapper.toResponse(task);
     }
@@ -51,6 +63,10 @@ public class TaskService {
     public TaskResponse updateTask(UUID id, TaskRequest taskRequest) {
 
        Task task =  getOwnedTask(id);
+        User user = currentUserService.getCurrentUser();
+
+        Category category =getCategoryWithLinkedUser(taskRequest.getCategoryId(),user);
+        task.setCategory(category);
 
        task.setTitle(taskRequest.getTitle());
        task.setDescription(taskRequest.getDescription());

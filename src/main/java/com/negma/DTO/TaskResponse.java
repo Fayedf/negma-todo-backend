@@ -35,6 +35,8 @@ public class TaskResponse {
     @NotNull(message = "Priority is required")
     private TaskPriority priority;
 
+    private UUID categoryId;
+
     private LocalDate dueDate;
 
     private LocalDate createdAt;

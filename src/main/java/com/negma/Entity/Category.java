@@ -20,7 +20,7 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = true, unique = false)
     private String categoryName;
 
     @ManyToOne(fetch = FetchType.LAZY)

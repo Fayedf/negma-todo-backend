@@ -1,6 +1,7 @@
 
 package com.negma.DTO;
 
+import com.negma.Entity.Category;
 import com.negma.Enums.TaskPriority;
 import jakarta.validation.constraints.*;
 import lombok.*;
@@ -8,6 +9,7 @@ import lombok.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Date;
+import java.util.UUID;
 
 @Getter
 @Setter
@@ -25,6 +27,9 @@ public class TaskRequest {
     @Size(max = 1000,
             message = "Description must not exceed 1000 characters")
     private String description;
+
+
+    private UUID categoryId;
 
     private Boolean completed;
 

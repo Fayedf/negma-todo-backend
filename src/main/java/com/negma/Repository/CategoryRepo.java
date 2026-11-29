@@ -15,7 +15,5 @@ public interface CategoryRepo extends JpaRepository<Category, UUID> {
 
     Optional<Category> findByIdAndUser(UUID id , User user);
 
-    void deleteByCategoryAndUser(Category category ,  User user);
-
     List<Category> findAllByUser(User user);
 }

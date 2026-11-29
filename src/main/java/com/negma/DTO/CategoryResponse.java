@@ -1,10 +1,6 @@
 package com.negma.DTO;
 
-import com.negma.Entity.User;
 import lombok.*;
-
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 @Getter
@@ -14,9 +10,7 @@ import java.util.UUID;
 @Builder
 public class CategoryResponse {
 
-    public UUID CategoryId;
+    private UUID id;
 
-    public String CategoryName;
-
-
+    private String categoryName;
 }

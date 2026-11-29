@@ -15,8 +15,10 @@ public interface TaskMapper {
 
     @Mapping(target = "completed", ignore = true)
     @Mapping(target = "user", ignore = true)
+    @Mapping(target = "category", ignore = true)
    Task toEntity(TaskRequest taskRequest);
-    
+
+    @Mapping(source = "category.id",target = "categoryId")
     TaskResponse toResponse(Task  task);
 
 
